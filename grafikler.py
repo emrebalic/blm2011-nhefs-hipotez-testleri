@@ -123,13 +123,19 @@ def test_dagilimi(sonuc, alfa):
     tepe = dag.pdf(0)
     for kv in k:
         ax.plot([kv, kv], [0, tepe * 0.45], color=TURUNCU, lw=1.5, ls="--")
-        ax.text(kv, tepe * 0.47, f"kritik\n{_tr(kv, 3)}", ha="center", va="bottom", fontsize=8.5, color=YAZI)
+        # Yazı dışa doğru durur; istatistik çok yakınsa ondan uzak tarafa geçer
+        yakin = abs(ist - kv) < 0.2 * sinir
+        saga = kv > ist if yakin else kv > 0
+        ax.annotate(f"kritik\n{_tr(kv, 3)}", (kv, tepe * 0.45), xytext=(5 if saga else -5, 0),
+                    textcoords="offset points", ha="left" if saga else "right", va="top",
+                    fontsize=8.5, color=YAZI)
     ax.plot([ist, ist], [0, tepe * 0.72], color=MAVI, lw=2.5, label="Test istatistiği")
     ax.text(ist, tepe * 0.74, f"{sonuc.harf} = {_tr(ist, 3)}", ha="center", va="bottom",
             fontsize=10, fontweight="bold", color=YAZI)
-    if sonuc.p < 0.0001:
-        ax.text(0.01, 0.98, "p < 0,0001: taralı alan gözle\ngörülemeyecek kadar küçük",
-                transform=ax.transAxes, va="top", fontsize=8.5, color=SOLUK)
+    p_yazi = "p < 0,0001" if sonuc.p < 0.0001 else f"p = {_tr(sonuc.p, 4)}"
+    if sonuc.p < 0.005:
+        p_yazi += "\n(taralı alan gözle zor\ngörülecek kadar küçük)"
+    ax.text(0.01, 0.98, p_yazi, transform=ax.transAxes, va="top", fontsize=9, color=YAZI)
 
     ad = "Standart normal dağılım" if sonuc.sd is None else f"t dağılımı (sd = {_tr(sonuc.sd, 1).removesuffix(',0')})"
     ax.set_title(ad, loc="left", fontsize=10, color=YAZI)
