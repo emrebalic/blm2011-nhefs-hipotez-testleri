@@ -45,6 +45,7 @@ Hipotez testleri sayfasında α değiştirilebilir. t-testlerinde aykırı değe
 | `veri.py` | Veriyi okuma ve ön işleme |
 | `grafikler.py` | Grafikler |
 | `app.py` | Streamlit arayüzü |
+| `rapor/` | Proje raporu (PDF) |
 | `tests/` | Formülleri NumPy, SciPy ve statsmodels ile karşılaştıran testler (`python -m pytest`) |
 
 Test istatistikleri formüllerle hesaplanır. SciPy, hesaplamada yalnızca t ve z tablolarının yerine (kritik değer ve p-değeri için) kullanılır.
