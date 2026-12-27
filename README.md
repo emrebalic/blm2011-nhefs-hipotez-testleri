@@ -2,6 +2,8 @@
 
 BLM2011 İstatistik ve Olasılık Hesapları dersi projesi. Sigarayı bırakma ile kilo değişimi arasındaki ilişki, beş hipotez testiyle inceleniyor.
 
+**Canlı uygulama:** https://emrebalic.github.io/blm2011-nhefs-hipotez-testleri/ (kurulum gerekmez, ilk açılış bir dakika kadar sürebilir)
+
 ## Çalıştırma
 
 Python 3.11 veya üstü gerekir.
