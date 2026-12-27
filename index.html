@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NHEFS Hipotez Testleri</title>
+<meta name="description" content="Sigarayı bırakma ile kilo değişimi arasındaki ilişki: NHEFS veri setinde beş hipotez testi.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700;800;900&display=swap">
+<style>
+html,body{margin:0;background:#1d0a5a}
+#bekle{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px max(24px,calc(50vw - 280px));background:#1d0a5a;color:#fff;font:600 18px/1.45 "Sofia Sans",system-ui,sans-serif;pointer-events:none}
+#bekle b{font-size:clamp(36px,8vw,56px);line-height:1;font-weight:900;letter-spacing:-.02em}
+#bekle p{margin:0;color:#cdc2f5}
+#bekle i{display:block;height:12px;border-radius:8px;background:#412c99;overflow:hidden}
+#bekle i::after{content:"";display:block;width:35%;height:100%;border-radius:8px;background:#c5b3ff;animation:git 1.6s ease-in-out infinite alternate}
+@keyframes git{to{transform:translateX(186%)}}
+@media(prefers-reduced-motion:reduce){#bekle i::after{animation:none;width:100%}}
+</style>
+</head>
+<body>
+<div id="bekle" role="status"><b>Sigara ve kilo</b><i></i><p>Uygulama hazırlanıyor. Python tarayıcında çalıştığı için ilk açılış bir dakika kadar sürebilir.</p></div>
+<noscript><p style="color:#fff">Bu sayfa için JavaScript açık olmalı.</p></noscript>
+<div id="root"></div>
+<script type="module">
+// main dalındaki Streamlit uygulamasını stlite ile tarayıcıda çalıştırır
+import { mount } from "https://cdn.jsdelivr.net/npm/@stlite/browser@1.16.0/build/stlite.js";
+const dosyalar = ["app.py", "tema.py", "grafikler.py", "istatistik.py", "testler.py", "veri.py",
+                  "veri/nhefs.csv", ".streamlit/config.toml"];
+mount({
+  entrypoint: "app.py",
+  disableProgressToasts: true, // hata bildirimleri açık kalır
+  streamlitConfig: { "client.toolbarMode": "viewer" },
+  requirements: ["pandas", "scipy", "statsmodels", "matplotlib"],
+  files: Object.fromEntries(dosyalar.map(d => [d, { url: "./" + d }])),
+}, document.getElementById("root"));
+// Uygulama ekrana gelince (ya da hata gösterince) bekleme yazısını kaldır
+const bekle = document.getElementById("bekle");
+const izle = new MutationObserver(() => {
+  if (document.querySelector('[data-testid="stRadio"], [data-testid="stException"]')) { bekle.remove(); izle.disconnect(); }
+});
+izle.observe(document.body, { childList: true, subtree: true });
+</script>
+</body>
+</html>
