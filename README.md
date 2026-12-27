@@ -45,6 +45,7 @@ Hipotez testleri sayfasında α değiştirilebilir. t-testlerinde aykırı değe
 | `veri.py` | Veriyi okuma ve ön işleme |
 | `grafikler.py` | Grafikler |
 | `app.py` | Streamlit arayüzü |
+| `tema.py` | Arayüzün renkleri ve biçimi |
 | `rapor/` | Proje raporu (PDF) |
 | `tests/` | Formülleri NumPy, SciPy ve statsmodels ile karşılaştıran testler (`python -m pytest`) |
 
